@@ -1,0 +1,243 @@
+body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+    }
+    
+    .main-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, rgba(5, 104, 56, 0.95) 0%, rgba(1, 1, 1, 0.85) 100%),
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23056838" width="1200" height="600"/><path fill="%23ffffff" opacity="0.1" d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .division-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .division-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .product-card {
+      transition: transform 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+    
+    /* Enhanced Navigation Styles */
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #056838;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    /* Active Navigation State */
+    .nav-link.active {
+      color: #056838;
+      font-weight: 600;
+    }
+    
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    /* Page Transition Effects */
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease-in;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Mobile Menu Improvements */
+    @media (max-width: 768px) {
+      .mobile-menu {
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      
+      .mobile-menu.active {
+        display: block;
+        max-height: 500px;
+      }
+      
+      .mobile-menu a.active {
+        background-color: #dcfce7;
+        color: #056838;
+        font-weight: 600;
+      }
+    }
+    
+    /* Form Improvements */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #056838;
+      box-shadow: 0 0 0 3px rgba(5, 104, 56, 0.1);
+    }
+    
+    /* Button Hover Effects */
+    button, .division-card button {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    button::before, .division-card button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    button:hover::before, .division-card button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    .product-variety-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      min-height: 220px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-variety-card .h-48 {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      min-height: 6rem;
+      height: 12rem;
+      width: 100%;
+      padding: 0;
+      background: none;
+      overflow: hidden;
+    }
+    .product-variety-card .h-48 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 0;
+      display: block;
+    }
+    .product-variety-card .p-6 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.5rem;
+    }
+    .product-variety-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #22292f;
+      text-align: left;
+    }
+    .product-variety-card .absolute.inset-0 h3 {
+      color: #ffffff !important;
+    }
+    .product-variety-card p {
+      margin: 0 0 1rem 0;
+      color: #374151;
+      font-size: 1rem;
+      text-align: left;
+    }
+    .product-variety-card .absolute.inset-0 p {
+      color: #ffffff !important;
+    }
+    .product-variety-card .flex.gap-2.pt-4.border-t {
+      width: 100%;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .product-variety-card span {
+      color: #22292f;
+      font-weight: 500;
+    }
+    @media (max-width: 900px) {
+      .product-variety-card {
+        min-height: 160px;
+      }
+      .product-variety-card .h-48 {
+        min-height: 4rem;
+        height: 7rem;
+      }
+      .product-variety-card .p-6 {
+        padding: 1rem;
+      }
+    }
+    .product-variety-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 16px 32px rgba(5,104,56,0.18);
+      z-index: 2;
+    }
